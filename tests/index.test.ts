@@ -393,6 +393,7 @@ describe('Connector', () => {
             const previewObjectResult = { dataFormatId: 'dtv' };
             shared.buildPreviewObjectResult.mockResolvedValue(previewObjectResult);
             const options = buildPreviewOptions({
+                canReuseBytes: true,
                 chunkSize: 4096,
                 dataFormatId: 'json',
                 encodingId: 'utf-16le',
@@ -404,7 +405,7 @@ describe('Connector', () => {
 
             expect(await connector.previewObject(options)).toBe(previewObjectResult);
             expect(fetchMock).toHaveBeenCalledWith(ENGAGEMENTS_RESOURCE_URL, expect.objectContaining({ signal: expect.any(AbortSignal) as AbortSignal }));
-            expect(previewFile).toHaveBeenCalledWith(`${URL_PREFIX}${OBJECT_PATH}`, expect.any(AbortSignal), 4096, 'text/csv', 'utf-8');
+            expect(previewFile).toHaveBeenCalledWith(`${URL_PREFIX}${OBJECT_PATH}`, expect.any(AbortSignal), 4096, 'text/csv', 'utf-8', true);
             expect(shared.buildPreviewObjectResult).toHaveBeenCalledWith(
                 expect.objectContaining({
                     declaredColumnConfigs: ENGAGEMENT_COLUMN_CONFIGS,
@@ -423,7 +424,7 @@ describe('Connector', () => {
 
             await createConnector().previewObject(buildPreviewOptions({ dataFormatId: 'dtv', encodingId: 'utf-16le', path: '/HR/Workforce/README.md', valueDelimiterId: ';' }));
 
-            expect(previewFile).toHaveBeenCalledWith(expect.any(String), expect.any(AbortSignal), undefined, undefined, 'utf-16le');
+            expect(previewFile).toHaveBeenCalledWith(expect.any(String), expect.any(AbortSignal), undefined, undefined, 'utf-16le', false);
             expect(shared.buildPreviewObjectResult).toHaveBeenCalledWith(
                 expect.objectContaining({
                     declaredColumnConfigs: undefined,
@@ -459,7 +460,7 @@ describe('Connector', () => {
 
             await createConnector().previewObject(buildPreviewOptions({ path: '/Type Samples/people.csv' }));
 
-            expect(previewFile).toHaveBeenCalledWith(`${URL_PREFIX}/Type Samples/people.csv`, expect.any(AbortSignal), undefined, undefined, undefined);
+            expect(previewFile).toHaveBeenCalledWith(`${URL_PREFIX}/Type Samples/people.csv`, expect.any(AbortSignal), undefined, undefined, undefined, false);
         });
 
         it('fails when the file previewer tool cannot be loaded', async () => {
@@ -595,6 +596,7 @@ function buildGetObjectOptions(id: string): GetObjectOptions {
 
 function buildPreviewOptions(overrides: Partial<PreviewObjectOptions> = {}): PreviewObjectOptions {
     return {
+        canReuseBytes: false,
         chunkSize: undefined,
         dataFormatId: undefined,
         encodingId: undefined,
