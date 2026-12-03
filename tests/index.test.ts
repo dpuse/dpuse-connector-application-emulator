@@ -412,6 +412,8 @@ describe('Connector', () => {
                     declaredReadingConfig: { dataFormatId: 'dtv', encodingId: 'utf-8', hasHeaders: true, valueDelimiterId: ',' },
                     filePreview,
                     readingChoiceConfig: expect.objectContaining({ parserId: 'dpuse-tool-adaltas-csv-parser' }) as unknown,
+                    sourceWaitDuration: expect.any(Number) as number, // Fetching the resource, for the first audit's wait.
+                    startDuration: expect.any(Number) as number, // Loading the previewer, for the first audit's start.
                     toolConfigs: []
                 })
             );
@@ -490,7 +492,13 @@ describe('Connector', () => {
             }
 
             expect(fetchMock).toHaveBeenCalledWith(`${URL_PREFIX}${OBJECT_PATH}`, expect.objectContaining({ signal: expect.any(AbortSignal) as AbortSignal }));
-            expect(shared.retrieveRecordsWithParser).toHaveBeenCalledWith({ options, signal: expect.any(AbortSignal) as AbortSignal, stream: body, toolConfigs: [] });
+            expect(shared.retrieveRecordsWithParser).toHaveBeenCalledWith({
+                options,
+                requestWaitDuration: expect.any(Number) as number, // Fetching the resource and opening the item, which count as waiting for data.
+                signal: expect.any(AbortSignal) as AbortSignal,
+                stream: body,
+                toolConfigs: []
+            });
             expect(receivedChunks).toEqual(chunks);
             expect(result.value).toBe(summary);
         });

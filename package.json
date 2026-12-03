@@ -1,6 +1,6 @@
 {
     "name": "@dpuse/dpuse-connector-application-emulator",
-    "version": "1.0.183",
+    "version": "1.0.184",
     "private": false,
     "description": "Provides read-only sample data simulating an application such as Salesforce or SAP.",
     "license": "MIT",
@@ -47,7 +47,7 @@
         "fsevents@2.3.3": true,
         "esbuild@0.28.2": true,
         "unrs-resolver@1.12.2": true,
-        "workerd@1.20261129.1": true
+        "workerd@1.20261201.1": true
     },
     "scripts": {
         "audit": "node -e \"import('@dpuse/dpuse-development').then(m => m.auditDependencies())\"",
@@ -61,7 +61,7 @@
         "test": "node -e \"import('@dpuse/dpuse-development').then(m => m.testProject())\""
     },
     "dependencies": {
-        "@dpuse/dpuse-shared": "^1.0.265"
+        "@dpuse/dpuse-shared": "^1.0.266"
     },
     "devDependencies": {
         "@dpuse/dpuse-development": "^1.1.105",
@@ -78,6 +78,6 @@
         "vite": "^8.4.1",
         "vite-plugin-dts": "^5.1.2",
         "vitest": "^5.1.2",
-        "wrangler": "^4.170.0"
+        "wrangler": "^4.171.0"
     }
 }

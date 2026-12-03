@@ -101,10 +101,13 @@ export class Connector implements ConnectorInterface {
             const startedAt = performance.now();
 
             // A table's resource says how it is read, in place of the user's choices and of detection. A table without one is
-            // read as the user chose, or as detected.
+            // read as the user chose, or as detected. Fetching it is waiting for data, and loading the previewer is getting
+            // ready, so the first audit reports each in its own part.
             const tableResource = await fetchTableResource(options.path, signal);
             const declaredReadingConfig = tableResource?.declaredReadingConfig;
+            const sourceWaitDuration = performance.now() - startedAt;
             const filePreviewerTool = await loadTool<FilePreviewerInterface>(this.toolConfigs, 'file-previewer');
+            const startDuration = performance.now() - startedAt - sourceWaitDuration;
             const filePreview = await filePreviewerTool.previewFile(
                 `${URL_PREFIX}${options.path}`,
                 signal,
@@ -126,6 +129,8 @@ export class Connector implements ConnectorInterface {
                     parserId: options.parserId,
                     valueDelimiterId: options.valueDelimiterId // Replaced by the resource's delimiter, when it gives one.
                 },
+                sourceWaitDuration,
+                startDuration,
                 startedAt,
                 toolConfigs: this.toolConfigs
             });
@@ -139,9 +144,12 @@ export class Connector implements ConnectorInterface {
         const signal = resolveRequestSignal(options);
 
         try {
+            const requestStartedAt = performance.now();
             const tableResource = await fetchTableResource(options.path, signal);
             const stream = await fetchObjectStream(options.path, signal);
-            return yield* retrieveRecordsWithParser({ options: { ...options, ...constructFileReading(options, tableResource) }, signal, stream, toolConfigs: this.toolConfigs });
+            const requestWaitDuration = performance.now() - requestStartedAt; // Fetching the resource and opening the item are waiting for data.
+            const fileReading = constructFileReading(options, tableResource);
+            return yield* retrieveRecordsWithParser({ options: { ...options, ...fileReading }, requestWaitDuration, signal, stream, toolConfigs: this.toolConfigs });
         } catch (error) {
             throw normalizeToError(error);
         }
