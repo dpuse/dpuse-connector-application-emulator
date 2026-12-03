@@ -551,6 +551,7 @@ describe('Connector', () => {
                     declaredColumnConfigs: ENGAGEMENT_COLUMN_CONFIGS,
                     onProgress: chunk,
                     options: { ...options, encodingId: 'utf-8', valueDelimiterId: ',' },
+                    requestWaitDuration: expect.any(Number) as number, // Fetching the resource and opening the item, which count as waiting for data.
                     stream: body,
                     toolConfigs: []
                 })
