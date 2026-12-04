@@ -1,5 +1,5 @@
 {
-  "version": "1.0.184",
+  "version": "1.0.185",
   "name": "@dpuse/dpuse-connector-application-emulator",
   "dependencies": {
     "@dpuse/dpuse-development": {
@@ -123,7 +123,7 @@
           }
         },
         "@dpuse/dpuse-shared": {
-          "version": "1.0.268"
+          "version": "1.0.269"
         },
         "npm-check-updates": {
           "version": "23.1.1",
@@ -187,8 +187,8 @@
           "version": "6.0.3"
         },
         "valibot": {
-          "version": "1.5.0",
-          "resolved": "https://registry.npmjs.org/valibot/-/valibot-1.5.0.tgz",
+          "version": "1.6.0",
+          "resolved": "https://registry.npmjs.org/valibot/-/valibot-1.6.0.tgz",
           "overridden": false,
           "dependencies": {
             "typescript": {
@@ -199,8 +199,8 @@
       }
     },
     "@dpuse/dpuse-shared": {
-      "version": "1.0.268",
-      "resolved": "https://registry.npmjs.org/@dpuse/dpuse-shared/-/dpuse-shared-1.0.268.tgz",
+      "version": "1.0.269",
+      "resolved": "https://registry.npmjs.org/@dpuse/dpuse-shared/-/dpuse-shared-1.0.269.tgz",
       "overridden": false,
       "dependencies": {
         "file-type": {
@@ -264,7 +264,7 @@
           }
         },
         "valibot": {
-          "version": "1.5.0"
+          "version": "1.6.0"
         }
       }
     },
@@ -274,7 +274,7 @@
       "overridden": false,
       "dependencies": {
         "@dpuse/dpuse-shared": {
-          "version": "1.0.268"
+          "version": "1.0.269"
         },
         "csv-parse": {
           "version": "7.0.3",
@@ -289,7 +289,7 @@
       "overridden": false,
       "dependencies": {
         "@dpuse/dpuse-shared": {
-          "version": "1.0.268"
+          "version": "1.0.269"
         }
       }
     },
