@@ -65,7 +65,16 @@ const ENGAGEMENT_COLUMN_CONFIGS: DeclaredColumnConfig[] = [
 const APP_INDEX = {
     '': [
         { childCount: 1, id: 'hrId', label: 'Human Resources', name: 'HR', typeId: 'folder' },
-        { id: 'locationsId', label: 'Locations', lastModifiedAt: 1_700_000_000_000, mimeType: 'text/csv', name: 'locations.csv', size: 778, typeId: 'object' }
+        {
+            description: 'The offices.',
+            id: 'locationsId',
+            label: 'Locations',
+            lastModifiedAt: 1_700_000_000_000,
+            mimeType: 'text/csv',
+            name: 'locations.csv',
+            size: 778,
+            typeId: 'object'
+        }
     ],
     '/HR': [{ childCount: 2, id: 'workforceId', name: 'Workforce', typeId: 'folder' }],
     '/HR/Workforce': [
@@ -246,7 +255,7 @@ describe('Connector', () => {
                     },
                     {
                         childCount: undefined,
-                        description: '',
+                        description: 'The offices.', // From the index. The folder has none, so its description is empty.
                         extension: 'csv',
                         folderPath: '',
                         icon: null,
