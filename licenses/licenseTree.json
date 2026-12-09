@@ -1,10 +1,10 @@
 {
-  "version": "1.0.186",
+  "version": "1.0.188",
   "name": "@dpuse/dpuse-connector-application-emulator",
   "dependencies": {
     "@dpuse/dpuse-development": {
-      "version": "1.1.105",
-      "resolved": "https://registry.npmjs.org/@dpuse/dpuse-development/-/dpuse-development-1.1.105.tgz",
+      "version": "1.1.111",
+      "resolved": "https://registry.npmjs.org/@dpuse/dpuse-development/-/dpuse-development-1.1.111.tgz",
       "overridden": false,
       "dependencies": {
         "@cyclonedx/cyclonedx-npm": {
@@ -123,7 +123,7 @@
           }
         },
         "@dpuse/dpuse-shared": {
-          "version": "1.0.269"
+          "version": "1.0.270"
         },
         "npm-check-updates": {
           "version": "23.1.1",
@@ -199,8 +199,8 @@
       }
     },
     "@dpuse/dpuse-shared": {
-      "version": "1.0.269",
-      "resolved": "https://registry.npmjs.org/@dpuse/dpuse-shared/-/dpuse-shared-1.0.269.tgz",
+      "version": "1.0.270",
+      "resolved": "https://registry.npmjs.org/@dpuse/dpuse-shared/-/dpuse-shared-1.0.270.tgz",
       "overridden": false,
       "dependencies": {
         "file-type": {
@@ -274,7 +274,7 @@
       "overridden": false,
       "dependencies": {
         "@dpuse/dpuse-shared": {
-          "version": "1.0.269"
+          "version": "1.0.270"
         },
         "csv-parse": {
           "version": "7.0.3",
@@ -289,7 +289,7 @@
       "overridden": false,
       "dependencies": {
         "@dpuse/dpuse-shared": {
-          "version": "1.0.269"
+          "version": "1.0.270"
         }
       }
     },
