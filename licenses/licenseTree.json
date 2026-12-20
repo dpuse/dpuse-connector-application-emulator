@@ -1,5 +1,5 @@
 {
-  "version": "1.0.189",
+  "version": "1.0.190",
   "name": "@dpuse/dpuse-connector-application-emulator",
   "dependencies": {
     "@dpuse/dpuse-development": {
@@ -123,7 +123,7 @@
           }
         },
         "@dpuse/dpuse-shared": {
-          "version": "1.0.282"
+          "version": "1.0.283"
         },
         "npm-check-updates": {
           "version": "23.1.1",
@@ -199,8 +199,8 @@
       }
     },
     "@dpuse/dpuse-shared": {
-      "version": "1.0.282",
-      "resolved": "https://registry.npmjs.org/@dpuse/dpuse-shared/-/dpuse-shared-1.0.282.tgz",
+      "version": "1.0.283",
+      "resolved": "https://registry.npmjs.org/@dpuse/dpuse-shared/-/dpuse-shared-1.0.283.tgz",
       "overridden": false,
       "dependencies": {
         "file-type": {
@@ -265,31 +265,6 @@
         },
         "valibot": {
           "version": "1.6.0"
-        }
-      }
-    },
-    "@dpuse/dpuse-tool-adaltas-csv-parser": {
-      "version": "1.0.141",
-      "resolved": "https://registry.npmjs.org/@dpuse/dpuse-tool-adaltas-csv-parser/-/dpuse-tool-adaltas-csv-parser-1.0.141.tgz",
-      "overridden": false,
-      "dependencies": {
-        "@dpuse/dpuse-shared": {
-          "version": "1.0.282"
-        },
-        "csv-parse": {
-          "version": "7.0.3",
-          "resolved": "https://registry.npmjs.org/csv-parse/-/csv-parse-7.0.3.tgz",
-          "overridden": false
-        }
-      }
-    },
-    "@dpuse/dpuse-tool-rust-csv-core-parser": {
-      "version": "1.0.131",
-      "resolved": "https://registry.npmjs.org/@dpuse/dpuse-tool-rust-csv-core-parser/-/dpuse-tool-rust-csv-core-parser-1.0.131.tgz",
-      "overridden": false,
-      "dependencies": {
-        "@dpuse/dpuse-shared": {
-          "version": "1.0.282"
         }
       }
     },
