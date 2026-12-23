@@ -6,7 +6,7 @@ import type { ConnectorInterface, ConnectorUtilities, FilePreviewerInterface } f
 import { fetchObjectContentStream, normalizeToError } from '@dpuse/dpuse-shared';
 import type { GetObjectOptions, GetObjectResult, GetReadableStreamOptions } from '@dpuse/dpuse-shared';
 import type { ListNodesOptions, ListNodesResult } from '@dpuse/dpuse-shared';
-import type { ParsedRecordsChunk, PreviewObjectOptions, PreviewObjectResult, RetrieveRecordsOptions } from '@dpuse/dpuse-shared';
+import type { PreviewObjectOptions, PreviewObjectResult, RetrieveRecordsChunk, RetrieveRecordsOptions } from '@dpuse/dpuse-shared';
 import { readTableSchema, resolveRequestSignal, retrieveRecordsWithParser } from '@dpuse/dpuse-shared';
 import type { RetrieveRecordsSummary, ToolConfig, ValueDelimiterId } from '@dpuse/dpuse-shared';
 
@@ -153,7 +153,7 @@ export class Connector implements ConnectorInterface {
     }
 
     // Retrieves all records from the object node, with the tool that read its preview.
-    async *retrieveRecords(options: RetrieveRecordsOptions): AsyncGenerator<ParsedRecordsChunk, RetrieveRecordsSummary, undefined> {
+    async *retrieveRecords(options: RetrieveRecordsOptions): AsyncGenerator<RetrieveRecordsChunk, RetrieveRecordsSummary, undefined> {
         const signal = resolveRequestSignal(options);
 
         try {
