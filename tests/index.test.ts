@@ -84,6 +84,7 @@ const APP_INDEX = {
 };
 
 const CONNECTOR_UTILITIES = {
+    completeStreamAudit: () => ({ columnConfigs: [], hasHeaders: true }),
     constructColumnAuditor: () => ({ auditRecords: vi.fn(), completeAudit: () => [{ id: 'a' }] }),
     inferDataTypes: () => ({ columnConfigs: [{ id: 'a' }], hasHeaders: true, typedRecords: [['typed']] })
 };
@@ -560,6 +561,7 @@ describe('Connector', () => {
             expect(await connector.auditObjectContent(options, chunk)).toBe(auditResult);
             expect(shared.auditObjectContentWithParser).toHaveBeenCalledWith(
                 expect.objectContaining({
+                    completeStreamAudit: CONNECTOR_UTILITIES.completeStreamAudit,
                     constructColumnAuditor: CONNECTOR_UTILITIES.constructColumnAuditor,
                     declaredColumnConfigs: ENGAGEMENT_COLUMN_CONFIGS,
                     onProgress: chunk,
