@@ -1,7 +1,7 @@
 {
   "metadata": {
     "version": "0.14.0",
-    "generatedAt": "2026-12-25T09:27:33.157Z",
+    "generatedAt": "2026-12-26T09:09:05.682Z",
     "integration": "vite",
     "sources": false,
     "gzip": true,
@@ -21,8 +21,8 @@
       "name": "[unassigned]",
       "type": "other",
       "format": "other",
-      "uncompressed": 5216,
-      "gzip": 269,
+      "uncompressed": 4876,
+      "gzip": 169,
       "brotli": 0,
       "parent": "dist/dpuse-connector-application-emulator.es.js"
     },
@@ -30,8 +30,8 @@
       "kind": "asset",
       "name": "dist/dpuse-connector-application-emulator.es.js",
       "type": "script",
-      "uncompressed": 55453,
-      "gzip": 12704,
+      "uncompressed": 56233,
+      "gzip": 12998,
       "brotli": 0
     },
     {
@@ -39,15 +39,15 @@
       "name": "node_modules/@dpuse/dpuse-shared/dist/dpuse-shared.es.js",
       "type": "script",
       "format": "esm",
-      "uncompressed": 82362
+      "uncompressed": 83083
     },
     {
       "kind": "chunk",
       "name": "node_modules/@dpuse/dpuse-shared/dist/dpuse-shared.es.js",
       "type": "script",
       "format": "esm",
-      "uncompressed": 45732,
-      "gzip": 10854,
+      "uncompressed": 46854,
+      "gzip": 11247,
       "brotli": 0,
       "parent": "dist/dpuse-connector-application-emulator.es.js"
     },
@@ -63,8 +63,8 @@
       "name": "src/index.ts",
       "type": "script",
       "format": "esm",
-      "uncompressed": 4505,
-      "gzip": 1581,
+      "uncompressed": 4503,
+      "gzip": 1582,
       "brotli": 0,
       "parent": "dist/dpuse-connector-application-emulator.es.js"
     }
