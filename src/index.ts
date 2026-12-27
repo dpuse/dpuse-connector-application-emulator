@@ -29,11 +29,9 @@ const RESOURCE_FILE_SUFFIX = '.resource.json'; // A table's Data Resource sits b
 
 export class Connector implements ConnectorInterface {
     private pendingAppIndex: Promise<AppIndex> | undefined; // The application index, loaded on first use.
-    private readonly connectorUtilities: ConnectorUtilities;
     private readonly toolConfigs;
 
-    constructor(connectorUtilities: ConnectorUtilities, toolConfigs: ToolConfig[]) {
-        this.connectorUtilities = connectorUtilities;
+    constructor(_connectorUtilities: ConnectorUtilities, toolConfigs: ToolConfig[]) {
         this.toolConfigs = toolConfigs;
     }
 
@@ -48,8 +46,6 @@ export class Connector implements ConnectorInterface {
             const stream = await fetchObjectStream(options.path, signal);
             const requestWaitDuration = performance.now() - requestStartedAt; // Fetching the resource and opening the item are waiting for data.
             return await auditObjectContentWithParser({
-                completeStreamAudit: this.connectorUtilities.completeStreamAudit,
-                constructColumnAuditor: this.connectorUtilities.constructColumnAuditor,
                 declaredColumnConfigs: tableResource?.declaredColumnConfigs,
                 onProgress: chunk,
                 options: { ...options, ...constructFileReading(options, tableResource) },
@@ -134,7 +130,6 @@ export class Connector implements ConnectorInterface {
                 declaredColumnConfigs: tableResource?.declaredColumnConfigs,
                 declaredReadingConfig,
                 filePreview,
-                inferDataTypes: this.connectorUtilities.inferDataTypes,
                 readingChoiceConfig: {
                     dataFormatId: options.dataFormatId,
                     encodingId: options.encodingId,

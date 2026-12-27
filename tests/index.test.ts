@@ -2,7 +2,7 @@
 import { afterEach, describe, expect, it, type Mock, vi } from 'vitest';
 
 // ── DPUse Framework
-import type { AuditObjectContentOptions, ConnectorActionName, DeclaredColumnConfig, GetObjectOptions } from '@dpuse/dpuse-shared';
+import type { AuditObjectContentOptions, ConnectorActionName, ConnectorUtilities, DeclaredColumnConfig, GetObjectOptions } from '@dpuse/dpuse-shared';
 import type { ParsedRecordsChunk, PreviewObjectOptions, RetrieveRecordsChunk, RetrieveRecordsOptions, RetrieveRecordsSummary } from '@dpuse/dpuse-shared';
 
 // ── Local Framework
@@ -83,11 +83,7 @@ const APP_INDEX = {
     ]
 };
 
-const CONNECTOR_UTILITIES = {
-    completeStreamAudit: () => ({ columnConfigs: [], hasHeaders: true }),
-    constructColumnAuditor: () => ({ auditRecords: vi.fn(), completeAudit: () => [{ id: 'a' }] }),
-    inferDataTypes: () => ({ columnConfigs: [{ id: 'a' }], hasHeaders: true, typedRecords: [['typed']] })
-};
+const CONNECTOR_UTILITIES: ConnectorUtilities = { hasReadableStreamTransferSupport: () => false, isLogged: false };
 
 // Every action a connector may implement. Typed as a record of 'ConnectorActionName', so the file stops compiling when
 // dpuse-shared adds an action until it is listed here.
@@ -561,8 +557,6 @@ describe('Connector', () => {
             expect(await connector.auditObjectContent(options, chunk)).toBe(auditResult);
             expect(shared.auditObjectContentWithParser).toHaveBeenCalledWith(
                 expect.objectContaining({
-                    completeStreamAudit: CONNECTOR_UTILITIES.completeStreamAudit,
-                    constructColumnAuditor: CONNECTOR_UTILITIES.constructColumnAuditor,
                     declaredColumnConfigs: ENGAGEMENT_COLUMN_CONFIGS,
                     onProgress: chunk,
                     options: { ...options, encodingId: 'utf-8', valueDelimiterId: ',' },
@@ -595,7 +589,7 @@ describe('Connector', () => {
 // ── Helpers ──────────────────────────────────────────────────────────────────────────────────────────────────────────
 
 function createConnector(): Connector {
-    return new Connector(CONNECTOR_UTILITIES as never, []);
+    return new Connector(CONNECTOR_UTILITIES, []);
 }
 
 function buildAuditOptions(overrides: Partial<AuditObjectContentOptions> = {}): AuditObjectContentOptions {
