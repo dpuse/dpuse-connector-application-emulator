@@ -1,7 +1,7 @@
 {
   "metadata": {
     "version": "0.15.0",
-    "generatedAt": "2026-12-28T10:19:20.150Z",
+    "generatedAt": "2026-12-28T13:58:17.316Z",
     "integration": "vite",
     "sources": false,
     "gzip": true,
@@ -31,7 +31,7 @@
       "name": "dist/dpuse-connector-application-emulator.es.js",
       "type": "script",
       "uncompressed": 58157,
-      "gzip": 13533,
+      "gzip": 13531,
       "brotli": 0
     },
     {
@@ -47,7 +47,7 @@
       "type": "script",
       "format": "esm",
       "uncompressed": 48904,
-      "gzip": 11822,
+      "gzip": 11820,
       "brotli": 0,
       "parent": "dist/dpuse-connector-application-emulator.es.js"
     },
