@@ -425,7 +425,7 @@ describe('Connector', () => {
                 dataFormatId: 'json',
                 delimitedTextReadingConfig: DELIMITED_TEXT_READING_CONFIG, encodingId: 'utf-16le',
                 mimeType: 'text/csv',
-                parserId: 'dpuse-tool-adaltas-csv-parser',
+                parserId: 'dpuse-tool-adaltas-csv-reader',
                 valueDelimiterId: ';'
             });
             const connector = createConnector();
@@ -438,7 +438,7 @@ describe('Connector', () => {
                     declaredColumnConfigs: ENGAGEMENT_COLUMN_CONFIGS,
                     declaredReadingConfig: { dataFormatId: 'dtv', encodingId: 'utf-8', hasHeaders: true, valueDelimiterId: ',' },
                     filePreview,
-                    readingChoiceConfig: expect.objectContaining({ delimitedTextReadingConfig: DELIMITED_TEXT_READING_CONFIG, parserId: 'dpuse-tool-adaltas-csv-parser' }) as unknown,
+                    readingChoiceConfig: expect.objectContaining({ delimitedTextReadingConfig: DELIMITED_TEXT_READING_CONFIG, parserId: 'dpuse-tool-adaltas-csv-reader' }) as unknown,
                     sourceWaitDuration: expect.any(Number) as number, // Fetching the resource, for the first audit's wait.
                     startDuration: expect.any(Number) as number, // Loading the previewer, for the first audit's start.
                     toolConfigs: []
@@ -508,7 +508,7 @@ describe('Connector', () => {
             const chunks: ParsedRecordsChunk[] = [{ records: [['a']], typeId: 'parsingRecordArray' }];
             const summary = { recordCount: 1 };
             shared.retrieveRecordsWithParser.mockImplementation(() => buildRetrieval(chunks, summary));
-            const options = buildRetrieveOptions({ parserId: 'dpuse-tool-adaltas-csv-parser' });
+            const options = buildRetrieveOptions({ parserId: 'dpuse-tool-adaltas-csv-reader' });
             const retrieval = createConnector().retrieveRecords(options);
 
             const receivedChunks: RetrieveRecordsChunk[] = [];
