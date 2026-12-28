@@ -2,6 +2,7 @@
 import { afterEach, describe, expect, it, type Mock, vi } from 'vitest';
 
 // ── DPUse Framework
+import type { DelimitedTextReadingConfig } from '@dpuse/dpuse-shared';
 import type { AuditObjectContentOptions, ConnectorActionName, ConnectorUtilities, DeclaredColumnConfig, GetObjectOptions } from '@dpuse/dpuse-shared';
 import type { ParsedRecordsChunk, PreviewObjectOptions, RetrieveRecordsChunk, RetrieveRecordsOptions, RetrieveRecordsSummary } from '@dpuse/dpuse-shared';
 
@@ -165,6 +166,22 @@ const OPERATIONS: Operation[] = [
     }
 ];
 const ABORTABLE_OPERATIONS = OPERATIONS.filter((operation): operation is AbortableOperation => operation.holdUntil !== undefined);
+
+// How the user chose to read delimited text, which a preview hands on with their other choices.
+const DELIMITED_TEXT_READING_CONFIG: DelimitedTextReadingConfig = {
+    commentCharacter: '#',
+    escapeCharacter: undefined,
+    hasRelaxedQuotes: false,
+    maxRecordLength: undefined,
+    quoteCharacter: "'",
+    recordDelimiter: undefined,
+    recordLimit: 100,
+    shouldSkipEmptyLines: true,
+    shouldSkipEmptyRecords: false,
+    skippedLineCount: 2,
+    trimSpacesId: 'both',
+    unevenRecordsId: 'keep'
+};
 
 // ── Tests ────────────────────────────────────────────────────────────────────────────────────────────────────────────
 
@@ -406,7 +423,7 @@ describe('Connector', () => {
                 canReuseBytes: true,
                 chunkSize: 4096,
                 dataFormatId: 'json',
-                encodingId: 'utf-16le',
+                delimitedTextReadingConfig: DELIMITED_TEXT_READING_CONFIG, encodingId: 'utf-16le',
                 mimeType: 'text/csv',
                 parserId: 'dpuse-tool-adaltas-csv-parser',
                 valueDelimiterId: ';'
@@ -421,7 +438,7 @@ describe('Connector', () => {
                     declaredColumnConfigs: ENGAGEMENT_COLUMN_CONFIGS,
                     declaredReadingConfig: { dataFormatId: 'dtv', encodingId: 'utf-8', hasHeaders: true, valueDelimiterId: ',' },
                     filePreview,
-                    readingChoiceConfig: expect.objectContaining({ parserId: 'dpuse-tool-adaltas-csv-parser' }) as unknown,
+                    readingChoiceConfig: expect.objectContaining({ delimitedTextReadingConfig: DELIMITED_TEXT_READING_CONFIG, parserId: 'dpuse-tool-adaltas-csv-parser' }) as unknown,
                     sourceWaitDuration: expect.any(Number) as number, // Fetching the resource, for the first audit's wait.
                     startDuration: expect.any(Number) as number, // Loading the previewer, for the first audit's start.
                     toolConfigs: []
